@@ -1,0 +1,37 @@
+/* Module 6 course-notes examples, part A (pp. 1-10): one parallel problem for each numbered example 6-1 to 6-7, plus the
+   density relation on p. 5. The notes have no Example 6-8 (they go from 6-7 on p. 10 to 6-9 on p. 12).
+   Same skill, new numbers or a new reaction. R = 8.3145 kPa L K^-1 mol^-1 or 0.082058 atm L K^-1 mol^-1; molar masses from the data sheet. */
+C120.addExamples([
+  {id:"CN6-1", src:"Parallel to Example 6-1", lec:"M6C1", page:"p. 4",
+    q:"What is the volume of 1.00 mol of an ideal gas at 0 °C and 95.0 kPa? What is its volume at 50 °C and 95.0 kPa?",
+    sol:["$V = \\frac{nRT}{P}$. The pressure is in kPa, so use $R = 8.3145\\ \\mathrm{kPa\\,L\\,K^{-1}\\,mol^{-1}}$.","At 0 °C: $T = 0 + 273.15 = 273.15$ K. $V = \\frac{(1.00)(8.3145)(273.15)}{95.0} = 23.9\\ \\mathrm{L}$.","Before calculating the second part: the gas is warmer at the same pressure, so the molecules move faster and push the walls out. Expect a larger volume.","At 50 °C: $T = 323.15$ K. $V = \\frac{(1.00)(8.3145)(323.15)}{95.0} = 28.3\\ \\mathrm{L}$.","Check: $V_2/V_1 = 323.15/273.15 = 1.18$, the ratio of the kelvin temperatures."],
+    ans:"23.9 L at 0 °C; 28.3 L at 50 °C."},
+  {id:"CN6-2", src:"Parallel to Example 6-2", lec:"M6C1", page:"p. 4",
+    q:"A gas sample occupies 3.50 L at 18 °C and 99.0 kPa. What volume does it occupy at 75 °C and 135 kPa?",
+    sol:["Predict first: the pressure rises (volume should shrink) and the temperature rises (volume should grow). The two changes compete, so calculate.","The amount of gas is fixed, so $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$ (both sides equal $nR$).","$T_1 = 18 + 273.15 = 291.15$ K; $T_2 = 75 + 273.15 = 348.15$ K.","$V_2 = V_1\\times\\frac{P_1}{P_2}\\times\\frac{T_2}{T_1} = 3.50\\ \\mathrm{L}\\times\\frac{99.0\\ \\mathrm{kPa}}{135\\ \\mathrm{kPa}}\\times\\frac{348.15\\ \\mathrm{K}}{291.15\\ \\mathrm{K}} = 3.07\\ \\mathrm{L}$","The pressure change wins: the volume drops a little. (You can also find $n$ from state 1 with $PV = nRT$ and put it into state 2; the answer is the same.)"],
+    ans:"$V_2 = 3.07$ L"},
+  {id:"CN6-3", src:"Parallel to Example 6-3", lec:"M6C2", page:"p. 5",
+    q:"A 0.636 g sample of a gas occupies 0.300 L at 85 °C and 98.5 kPa. What is the molar mass of the gas? Which of $\\ce{O2}$, $\\ce{CO2}$, $\\ce{SO2}$ and $\\ce{SF6}$ could it be?",
+    sol:["Molar mass is $\\mathcal{M} = m/n$. The mass is given; the moles come from $PV = nRT$.","$T = 85 + 273.15 = 358.15$ K. $n = \\frac{PV}{RT} = \\frac{(98.5)(0.300)}{(8.3145)(358.15)} = 9.923\\times10^{-3}$ mol.","$\\mathcal{M} = \\frac{0.636\\ \\mathrm{g}}{9.923\\times10^{-3}\\ \\mathrm{mol}} = 64.1\\ \\mathrm{g\\,mol^{-1}}$","Data-sheet molar masses: $\\ce{O2}$ 32.00, $\\ce{CO2}$ 44.01, $\\ce{SO2}$ 64.07, $\\ce{SF6}$ 146.07 g mol<sup>−1</sup>. The gas is most likely $\\ce{SO2}$."],
+    ans:"$\\mathcal{M} = 64.1$ g mol<sup>−1</sup>, consistent with $\\ce{SO2}$."},
+  {id:"CN6-p5", src:"Parallel to the density relation (p. 5)", lec:"M6C2", page:"p. 5",
+    q:"A yellow-green gas has a density of 2.91 g/L at 20 °C and 100. kPa. Use $\\mathcal{M} = dRT/P$ to find its molar mass and suggest what it is.",
+    sol:["Start from $PV = nRT$ with $n = m/\\mathcal{M}$: $PV = \\frac{m}{\\mathcal{M}}RT$, so $\\mathcal{M} = \\frac{(m/V)RT}{P} = \\frac{dRT}{P}$.","$T = 20 + 273.15 = 293.15$ K. With $d$ in g/L, use $R$ with litres: $8.3145\\ \\mathrm{kPa\\,L\\,K^{-1}\\,mol^{-1}}$.","$\\mathcal{M} = \\frac{(2.91)(8.3145)(293.15)}{100.} = 70.9\\ \\mathrm{g\\,mol^{-1}}$","$\\ce{Cl2}$ is $2(35.45) = 70.90$ g mol<sup>−1</sup>, and chlorine is a yellow-green gas."],
+    ans:"$\\mathcal{M} = 70.9$ g mol<sup>−1</sup>: chlorine, $\\ce{Cl2}$."},
+  {id:"CN6-4", src:"Parallel to Example 6-4", lec:"M6C2", page:"p. 6",
+    q:"Old miners' lamps burned ethyne made from calcium carbide and water: $\\ce{CaC2(s) + 2H2O(l) -> C2H2(g) + Ca(OH)2(s)}$. What total mass of $\\ce{CaC2}$ and water is needed to make enough $\\ce{C2H2}$ to fill 15.0 L at 25 °C and 755 Torr?",
+    sol:["Plan: 1) to moles ($V_{\\ce{C2H2}} \\to n_{\\ce{C2H2}}$); 2) between moles ($n_{\\ce{C2H2}} \\to n_{\\ce{CaC2}}$ and $n_{\\ce{H2O}}$); 3) from moles (each to grams, then add).","1) $P = 755\\ \\mathrm{Torr}\\times\\frac{1\\ \\mathrm{atm}}{760\\ \\mathrm{Torr}} = 0.9934$ atm; $T = 25 + 273.15 = 298.15$ K. $n_{\\ce{C2H2}} = \\frac{(0.9934)(15.0)}{(0.082058)(298.15)} = 0.6091$ mol.","2) $n_{\\ce{CaC2}} = 0.6091\\times\\frac11 = 0.6091$ mol; $n_{\\ce{H2O}} = 0.6091\\times\\frac21 = 1.218$ mol.","3) $\\mathcal{M}_{\\ce{CaC2}} = 40.08 + 2(12.01) = 64.10$ g mol<sup>−1</sup>, so $m = 39.04$ g. $\\mathcal{M}_{\\ce{H2O}} = 18.016$ g mol<sup>−1</sup>, so $m = 21.95$ g.","Total: $39.04 + 21.95 = 61.0$ g."],
+    ans:"61.0 g in total (39.0 g $\\ce{CaC2}$ and 21.9 g water)."},
+  {id:"CN6-5", src:"Parallel to Example 6-5", lec:"M6C2", page:"p. 7",
+    q:"$\\ce{4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)}$. 20.0 L of $\\ce{NH3}$ and 22.0 L of $\\ce{O2}$ react, all volumes measured at 850 °C and 1.50 atm. What volume of $\\ce{NO}$ forms, and what volume of the excess reactant remains?",
+    sol:["Every species is a gas at the same $T$ and $P$, so volume ratios equal mole ratios. Work in litres and skip the moles.","If $\\ce{NH3}$ limits: $V_{\\ce{NO}} = 20.0\\times\\frac44 = 20.0$ L.","If $\\ce{O2}$ limits: $V_{\\ce{NO}} = 22.0\\times\\frac45 = 17.6$ L.","$\\ce{O2}$ gives less, so $\\ce{O2}$ is the limiting reagent and 17.6 L of $\\ce{NO}$ forms.","$\\ce{NH3}$ used: $22.0\\times\\frac45 = 17.6$ L. Left: $20.0 - 17.6 = 2.4$ L of $\\ce{NH3}$. (The 850 °C and 1.50 atm are not needed.)"],
+    ans:"17.6 L of $\\ce{NO}$; 2.4 L of $\\ce{NH3}$ remains."},
+  {id:"CN6-6", src:"Parallel to Example 6-6", lec:"M6C3", page:"p. 9",
+    q:"Ammonium carbonate (smelling salts) decomposes on heating: $\\ce{(NH4)2CO3(s) -> 2NH3(g) + CO2(g) + H2O(g)}$. (a) What total volume of gas forms when 0.150 kg decomposes at 150 °C and 98.0 kPa? (b) What is the partial pressure of $\\ce{NH3}$ in the gas?",
+    sol:["(a) 1) To moles: watch the units, 0.150 kg = 150. g. $\\mathcal{M} = 2(14.01) + 8(1.008) + 12.01 + 3(16.00) = 96.09$ g mol<sup>−1</sup>, so $n = 150./96.09 = 1.561$ mol.","2) Between moles: 2 + 1 + 1 = 4 mol of gas per mol of solid. $n_{gas} = 4\\times1.561 = 6.244$ mol.","3) From moles: $T = 150 + 273.15 = 423.15$ K. $V = \\frac{(6.244)(8.3145)(423.15)}{98.0} = 224\\ \\mathrm{L}$.","(b) $P_{\\ce{NH3}} = \\frac{n_{\\ce{NH3}}}{n_{tot}}P_{tot} = \\frac24\\times98.0 = 49.0\\ \\mathrm{kPa}$."],
+    ans:"(a) 224 L. (b) 49.0 kPa."},
+  {id:"CN6-7", src:"Parallel to Example 6-7", lec:"M6C3", page:"p. 10",
+    q:"A mixture of $\\ce{O2(g)}$ and He(g) has a mass of 3.20 g and occupies 4.00 L at 300. K and 110. kPa. What is the partial pressure of $\\ce{O2}$? What is the volume percent of $\\ce{O2}$?",
+    sol:["Total moles from the gas law: $n_{tot} = \\frac{(110.)(4.00)}{(8.3145)(300.)} = 0.17640$ mol.","Let $n$ = moles of $\\ce{O2}$. Mass: $32.00\\,n + 4.003\\,(0.17640 - n) = 3.20$.","$0.70613 + 27.997\\,n = 3.20$, so $n = 0.08908$ mol $\\ce{O2}$.","$x_{\\ce{O2}} = 0.08908/0.17640 = 0.5050$. $P_{\\ce{O2}} = 0.5050\\times110. = 55.5$ kPa.","For ideal gases the volume fraction equals the mole fraction: 50.5% $\\ce{O2}$ by volume."],
+    ans:"$P_{\\ce{O2}} = 55.5$ kPa; 50.5% $\\ce{O2}$ by volume."}
+]);

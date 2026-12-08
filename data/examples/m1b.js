@@ -1,0 +1,28 @@
+/* Module 1 course-notes examples, pp. 23-30: one parallel problem for each numbered example (1-17 to 1-22).
+   Same skill, new reactions or numbers. Data-sheet molar masses. The reactions are real processes (not from the notes). */
+C120.addExamples([
+  {id:"CN1-17", src:"Parallel to Example 1-17", lec:"M1C6", page:"p. 23",
+    q:"Ethane can be made from methane in two consecutive steps. Step 1: $\\ce{CH4 + Cl2 -> CH3Cl + HCl}$. Step 2: $\\ce{2CH3Cl + 2Na -> C2H6 + 2NaCl}$. What is the overall reaction?",
+    sol:["$\\ce{CH3Cl}$ is the intermediate: step 1 makes it and step 2 uses it.","Step 1 makes 1 $\\ce{CH3Cl}$ but step 2 uses 2, so multiply step 1 by 2: $\\ce{2CH4 + 2Cl2 -> 2CH3Cl + 2HCl}$.","Add the steps: $\\ce{2CH4 + 2Cl2 + 2CH3Cl + 2Na -> 2CH3Cl + 2HCl + C2H6 + 2NaCl}$.","Cancel 2 $\\ce{CH3Cl}$ from both sides. No common factor divides 2, 2, 2, 1, 2, 2.","Check: C 2 = 2, H 8 = 6 + 2, Cl 4 = 2 + 2, Na 2 = 2."],
+    ans:"$\\ce{2CH4 + 2Cl2 + 2Na -> C2H6 + 2HCl + 2NaCl}$"},
+  {id:"CN1-18", src:"Parallel to Example 1-18", lec:"M1C6", page:"p. 24",
+    q:"A zinc-aluminum alloy is analysed by dissolving it in sulfuric acid. Zinc gives zinc sulfate and aluminum gives aluminum sulfate, $\\ce{Al2(SO4)3}$. Both make hydrogen gas. What are the simultaneous reactions?",
+    sol:["Each metal reacts with the acid on its own, at the same time: these are simultaneous reactions, so they are written separately and not added.","Zinc: $\\ce{Zn + H2SO4 -> ZnSO4 + H2}$ (Zn is 2+, sulfate is 2−).","Aluminum: Al is 3+, so the salt is $\\ce{Al2(SO4)3}$. Balance Al, then sulfate, then H: $\\ce{2Al + 3H2SO4 -> Al2(SO4)3 + 3H2}$.","The common product, $\\ce{H2}$, links the two: total moles of $\\ce{H2}$ = moles of Zn + $\\tfrac32$ × moles of Al."],
+    ans:"$\\ce{Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)}$ and $\\ce{2Al(s) + 3H2SO4(aq) -> Al2(SO4)3(aq) + 3H2(g)}$"},
+  {id:"CN1-19", src:"Parallel to Example 1-19", lec:"M1C6", page:"p. 25",
+    q:"A 1.80 g sample of a mixture of NaCl and $\\ce{SrCl2}$ is treated with excess $\\ce{AgNO3}$(aq), and 3.78 g of AgCl precipitates. What is the percentage by mass of NaCl in the mixture?",
+    sol:["Two simultaneous reactions: $\\ce{NaCl + AgNO3 -> AgCl + Na{}NO3}$ and $\\ce{SrCl2 + 2AgNO3 -> 2AgCl + Sr(NO3)2}$.","Let $x$ = mass of NaCl, so the mass of $\\ce{SrCl2}$ is $1.80 - x$. Molar masses: NaCl 58.44, $\\ce{SrCl2}$ 158.52, AgCl 143.35 g mol$^{-1}$.","$n_{\\ce{AgCl}} = 3.78/143.35 = 0.02637$ mol.","Total product: $\\dfrac{x}{58.44} + 2\\,\\dfrac{1.80 - x}{158.52} = 0.02637$.","$0.017112x + 0.022710 - 0.012617x = 0.02637$, so $0.004495x = 0.003659$ and $x = 0.814$ g.","$\\%\\ \\ce{NaCl} = 0.814/1.80\\times100 = 45.2\\%$."],
+    ans:"45.2% NaCl"},
+  {id:"CN1-20", src:"Parallel to Example 1-20", lec:"M1C6", page:"p. 26",
+    q:"1.250 g of a mixture of $\\ce{K2SO4}$ and $\\ce{Al2(SO4)3}$ is dissolved in water, and excess $\\ce{BaCl2}$ solution is added. The dried $\\ce{BaSO4}$ precipitate weighs 2.027 g. What is the percentage by mass of $\\ce{Al2(SO4)3}$ in the mixture?",
+    sol:["Write the precipitation reactions yourself: $\\ce{K2SO4 + BaCl2 -> BaSO4 + 2KCl}$ and $\\ce{Al2(SO4)3 + 3BaCl2 -> 3BaSO4 + 2AlCl3}$.","Let $y$ = mass of $\\ce{Al2(SO4)3}$; mass of $\\ce{K2SO4}$ $= 1.250 - y$. Molar masses: $\\ce{K2SO4}$ 174.27, $\\ce{Al2(SO4)3}$ 342.17, $\\ce{BaSO4}$ 233.37 g mol$^{-1}$.","$n_{\\ce{BaSO4}} = 2.027/233.37 = 0.008686$ mol.","Total product: $\\dfrac{1.250 - y}{174.27} + 3\\,\\dfrac{y}{342.17} = 0.008686$.","$0.007173 - 0.005738y + 0.008768y = 0.008686$, so $0.003029y = 0.001513$ and $y = 0.4994$ g.","$\\%\\ \\ce{Al2(SO4)3} = 0.4994/1.250\\times100 = 40.0\\%$."],
+    ans:"40.0% $\\ce{Al2(SO4)3}$"},
+  {id:"CN1-21", src:"Parallel to Example 1-21", lec:"M1C7", page:"p. 29",
+    q:"For each reaction, is the E-factor 0 or greater than 0, and is the atom economy 100% or less? (a) but-1-ene → but-2-ene (rearrangement); (b) $\\ce{C2H4 + HCl -> C2H5Cl}$ (addition); (c) $\\ce{C2H5Br + KOH -> C2H5OH + KBr}$ (substitution, ethanol wanted); (d) $\\ce{C3H7OH -> C3H6 + H2O}$ (elimination with an acid catalyst, propene wanted).",
+    sol:["(a) Same atoms, rearranged; one product. Atom economy 100%, E-factor 0.","(b) Two molecules join into one product. Atom economy 100%, E-factor 0.","(c) KBr is a by-product and it is waste. Atom economy below 100% (46.07/165.07 = 27.9%), E-factor above 0.","(d) Water is the only by-product. It counts in atom economy (42.08/60.09 = 70.0%), but water is not counted as waste in the E-factor, so the E-factor is 0. The catalyst is ignored."],
+    ans:"(a) E = 0, AE = 100%; (b) E = 0, AE = 100%; (c) E > 0, AE < 100%; (d) E = 0, AE < 100%"},
+  {id:"CN1-22", src:"Parallel to Example 1-22", lec:"M1C7", page:"p. 30",
+    q:"Find the % atom economy of two routes from ethene, $\\ce{C2H4}$, to ethylene oxide, $\\ce{C2H4O}$. Route 1, two consecutive steps: $\\ce{C2H4 + Cl2 + H2O -> C2H5ClO + HCl}$, then $\\ce{2C2H5ClO + Ca(OH)2 -> 2C2H4O + CaCl2 + 2H2O}$. Route 2, one step with a silver catalyst: $\\ce{2C2H4 + O2 -> 2C2H4O}$.",
+    sol:["Route 1: the intermediate $\\ce{C2H5ClO}$ is made 1 at a time in step 1 and used 2 at a time in step 2, so double step 1.","Add and cancel 2 $\\ce{C2H5ClO}$ and 2 $\\ce{H2O}$: $\\ce{2C2H4 + 2Cl2 + Ca(OH)2 -> 2C2H4O + CaCl2 + 2HCl}$.","Molar masses: $\\ce{C2H4}$ 28.05, $\\ce{Cl2}$ 70.90, $\\ce{Ca(OH)2}$ 74.10, $\\ce{C2H4O}$ 44.05 g mol$^{-1}$.","Route 1: $\\dfrac{2(44.05)}{2(28.05) + 2(70.90) + 74.10}\\times100 = \\dfrac{88.10}{272.00}\\times100 = 32.4\\%$.","Route 2: ethylene oxide is the only product, and the catalyst is not counted: $\\dfrac{2(44.05)}{2(28.05) + 32.00}\\times100 = 100\\%$.","Route 2 uses atoms far better."],
+    ans:"Route 1: 32.4%; route 2: 100%"}
+]);
