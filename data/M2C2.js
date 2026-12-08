@@ -67,7 +67,7 @@ M.chapter({
     {id:"M2C2.t.threshold", term:"Threshold frequency $\\nu_0$ and wavelength $\\lambda_0$", def:"The lowest frequency (longest wavelength) of light that can eject electrons: $h\\nu_0 = hc/\\lambda_0 = w$.", ref:"p. 6"}
   ],
   figures:{
-    blackbody:{title:"Blackbody curves: Planck against classical theory", cap:"Intensity of light from a hot solid at each wavelength, from Planck's formula on p. 5 (you don't need to use it). Faint dashed curves are 3000, 4000 and 5000 K, as in the graph on p. 4. The steep grey curve is the classical prediction (the Rayleigh-Jeans law; its formula is not from the notes). Intensities are relative: the 5000 K peak is set to 1.", ref:"pp. 4-5",
+    blackbody:{title:"Blackbody curves: Planck against classical theory", cap:"Intensity of light from a hot solid at each wavelength, from Planck's formula in the Are You Wondering box on p. 5 (you don't need to use it; that box is not tested on the final). Faint dashed curves are 3000, 4000 and 5000 K, as in the graph on p. 4. The steep grey curve is the classical prediction (the Rayleigh-Jeans law; its formula is not from the notes). Intensities are relative: the 5000 K peak is set to 1.", ref:"pp. 4-5",
       build(host,{PLOT,M}){
         let T=5000; const ctl=PLOT.controls(host);
         let ref=0; for(let i=1;i<=600;i++){ ref=Math.max(ref,planck(i*0.005e-6,5000)); }
