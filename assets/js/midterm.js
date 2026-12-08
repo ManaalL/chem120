@@ -72,7 +72,7 @@ function selectSplit(pool,n){
   const sp=T.split||{}; const keys=Object.keys(sp); if(!keys.length) return EXAM.selectTest(pool,n);
   const byMod=k=>pool.filter(q=>(M.chap(q.lec)||{}).module===k);
   let out=[]; keys.forEach(k=>{ const sub=byMod(k); const cand=EXAM.selectTest(sub,sub.length); const got=[];
-    for(const q of cand){ if(got.length>=sp[k]) break; const mq=q.kind==="genmc"?EXAM.genToMC(q):q; if(mq) got.push(mq); }
+    for(const q of cand){ if(got.length>=sp[k]) break; const mq=q.kind==="genmc"?EXAM.genToMC(q):q; if(mq && (!mq.opts || mq.opts.length>=4)) got.push(mq); }
     out=out.concat(got); });
   const extra=pool.filter(q=>!keys.includes((M.chap(q.lec)||{}).module)); if(out.length<n && extra.length) out=out.concat(EXAM.selectTest(extra,n-out.length));
   const order=k=>keys.indexOf((M.chap(k.lec)||{}).module); return out.slice(0,n).sort((a,b)=>order(a)-order(b));

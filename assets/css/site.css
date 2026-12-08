@@ -550,3 +550,4 @@ ol.plan.tonight li.dayhead{list-style:none;margin:14px 0 6px -18px;font:600 .78r
 ol.plan.tonight{counter-reset:none}
 @media (max-width:720px){ .splitN{grid-template-columns:repeat(3,1fr)} }
 h4.dayhead{margin:14px 0 6px;font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+@media (max-width:560px){ .view .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:1px 0} }
