@@ -1,7 +1,7 @@
 """Interaction test in a real browser:
 - for every generator at every difficulty, type the stored answer into the real answer box (or click the right option) and
   check that the page says Correct; type a wrong number and check it is rejected
-- submits a module mini exam, a PC practice quiz with the timer, and a Test 2 practice test (checks 17 questions, the real 6/6/5 split)
+- submits a module mini exam, a PC practice quiz with the timer, and a Test 2 practice test (checks 60 questions, the real final split)
 - flips a flashcard, answers a fill-in-the-blank, rates a sample-test question, opens the study plan, redoes a logged mistake
 - asks Ev a question and checks it finds the right chapter"""
 import sys, json
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     pg.goto(ROOT+"midterm.html#exam"); pg.wait_for_timeout(900)
     pg.click("button:has-text(\"Start\")"); pg.wait_for_timeout(500)
     cnt=pg.evaluate("document.querySelectorAll('.ex-dots button').length")
-    if cnt!=17: bad.append(f"practice test has {cnt} questions, expected 17")
+    if cnt!=60: bad.append(f"practice test has {cnt} questions, expected 60")
     opts=pg.evaluate("[...document.querySelectorAll('.ex-opt')].length")
     if opts<4: bad.append(f"practice test question shows {opts} options")
     pg.goto(ROOT+"formulas.html#mode=flash"); pg.wait_for_timeout(700)

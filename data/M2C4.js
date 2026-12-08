@@ -32,7 +32,7 @@ M.chapter({
       blank:{tex:"\\Delta x\\,\\Delta p \\ge \\frac{h}{\\boxed{\\,?\\,}}", accept:["4π","4pi","4 pi","4*pi","4π"]}},
     {id:"M2C4.f.dp", name:"Uncertainty in momentum", tex:"\\Delta p = m\\,\\Delta v", note:"So the smallest possible $\\Delta v = h/(4\\pi m\\,\\Delta x)$.", ref:"p. 15",
       blank:{tex:"\\Delta p = \\boxed{\\,?\\,}\\,\\Delta v", accept:["m","mass"]}},
-    {id:"M2C4.f.mp", name:"Proton mass", tex:"m_p = 1.6726219\\times10^{-27}\\ \\mathrm{kg}", kind:"constant", note:"Printed only in the Are You Wondering box on p. 11. Problems here round it to $1.673\\times10^{-27}$ kg and give it in the question. One amu is $1.6605\\times10^{-27}$ kg (data sheet). Not tested on Test 2: a question about a proton would give you its mass.", ref:"p. 11", notOn:["T2"]},
+    {id:"M2C4.f.mp", name:"Proton mass", tex:"m_p = 1.6726219\\times10^{-27}\\ \\mathrm{kg}", kind:"constant", note:"Printed only in the Are You Wondering box on p. 11. Problems here round it to $1.673\\times10^{-27}$ kg and give it in the question. One amu is $1.6605\\times10^{-27}$ kg (data sheet). Not tested on Test 2 or on the final: a question about a proton would give you its mass.", ref:"p. 11", notOn:["T2","FX"]},
     {id:"M2C4.f.duality", name:"Evidence for each side of light", tex:"\\text{diffraction} \\Rightarrow \\text{wave};\\quad \\text{photoelectric effect} \\Rightarrow \\text{particles}", kind:"rule", note:"Diffraction needs an opening about as big as the wavelength.", ref:"p. 12"}
   ],
   glossary:[
@@ -84,7 +84,7 @@ M.chapter({
       }}
   },
   gens:[
-    {id:"M2C4.g.db-lambda", title:"de Broglie wavelength", skill:"$\\lambda = h/(mv)$ in SI units", ref:"p. 13",
+    {id:"M2C4.g.db-lambda", title:"de Broglie wavelength", skill:"$\\lambda = h/(mv)$ in SI units", ref:"p. 13", notOn:["FX"],
       gen(R,d){
         let m, v, who, mWork=[];
         if(d===1){ m=K.me; v=R.sig(1.0,9.9,3)*Math.pow(10,R.int(3,6)); who=`an electron ($m_e = 9.109\\times10^{-31}$ kg)`; mWork=[`$m = 9.109\\times10^{-31}$ kg`]; }
@@ -97,7 +97,7 @@ M.chapter({
           steps:[...mWork,`$\\lambda = \\dfrac{h}{mv} = \\dfrac{6.626\\times10^{-34}\\ \\mathrm{J\\,s}}{(${M.qty(m,4,"kg",{sci:true})})(${MS(v)})} = ${M.qty(lam,4,"m",{sci:true})}$`,`$\\lambda = ${ansTeX(A)}$${d===3?". Far too small to ever see diffraction.":""}`],
           answerTeX:`$${ansTeX(A)}$`, verify:{value:(K.h/m/v)*(A.unit==="pm"?1e12:A.unit==="nm"?1e9:A.unit==="μm"?1e6:1)}};
       }},
-    {id:"M2C4.g.db-speed", title:"Speed for a given de Broglie wavelength", skill:"Rearrange to $v = h/(m\\lambda)$", ref:"p. 13",
+    {id:"M2C4.g.db-speed", title:"Speed for a given de Broglie wavelength", skill:"Rearrange to $v = h/(m\\lambda)$", ref:"p. 13", notOn:["FX"],
       gen(R,d){
         let m=K.me, who="an electron", mTeX="9.109\\times10^{-31}\\ \\mathrm{kg}", lam, lamShow;
         if(d===2){ m=MP; who="a proton"; mTeX="1.673\\times10^{-27}\\ \\mathrm{kg}"; const x=R.sig(1.0,95,3); lam=x*1e-12; lamShow=M.qty(x,3,"pm"); }
@@ -112,7 +112,7 @@ M.chapter({
           answer:vAns(v), hint:"Rearrange $\\lambda = h/(mv)$ to $v = h/(m\\lambda)$, with $\\lambda$ in metres.", steps,
           answerTeX:`$${MS(v)}$`, verify:{value:K.h/m/lam/(v>=999.5&&v<9999.5?1000:1)}};
       }},
-    {id:"M2C4.g.from-ke", title:"de Broglie wavelength from kinetic energy", skill:"$KE \\to v \\to \\lambda$", ref:"pp. 6-13",
+    {id:"M2C4.g.from-ke", title:"de Broglie wavelength from kinetic energy", skill:"$KE \\to v \\to \\lambda$", ref:"pp. 6-13", notOn:["FX"],
       gen(R,d){
         if(d===3){ const w=R.sig(3.0,5.0,3)*1e-19; const lam0=K.h*K.c/w; const nm=R.int(150,Math.floor(0.75*lam0*1e9)); const E=K.h*K.c/(nm*1e-9), ke=E-w, v=Math.sqrt(2*ke/K.me), L=K.h/(K.me*v), A=lenAns(L);
           return {prompt:`Light of wavelength $${M.qty(nm,3,"nm")}$ ejects electrons from a metal whose work function is $${J(w)}$. What is the de Broglie wavelength of the fastest ejected electrons? Give it in ${A.word}.`,
@@ -163,7 +163,7 @@ M.chapter({
       }}
   ],
   exam:[
-    {id:"M2C4.q1", ref:"p. 13", q:"What is the de Broglie wavelength of an electron moving at $2.50\\times10^{6}$ m s⁻¹?", opts:[
+    {id:"M2C4.q1", ref:"p. 13", notOn:["FX"], q:"What is the de Broglie wavelength of an electron moving at $2.50\\times10^{6}$ m s⁻¹?", opts:[
       ["$2.91\\times10^{-10}$ m",true,"$\\lambda = h/(m_e v) = (6.626\\times10^{-34})/[(9.109\\times10^{-31})(2.50\\times10^{6})]$."],["$2.91\\times10^{-13}$ m",false,"The mass was put in grams instead of kilograms."],["$1.58\\times10^{-13}$ m",false,"This uses the proton mass."],["$3.44\\times10^{9}$ m",false,"This is $mv/h$, upside down."],["$7.27\\times10^{-4}$ m",false,"This is the wavelength at 1 m s⁻¹, not $2.50\\times10^{6}$ m s⁻¹."]]},
     {id:"M2C4.q2", ref:"p. 14", q:"Why is diffraction never seen for a moving car?", opts:[
       ["Its de Broglie wavelength is so tiny that no opening could be comparable to it.",true,"About $10^{-38}$ m at everyday speeds (Example 2-5)."],["Cars have no momentum.",false,"A moving car has a large momentum, which is why its wavelength is so small."],["Only charged particles have a de Broglie wavelength.",false,"Any moving mass has one."],["Its de Broglie wavelength is too long.",false,"The bigger $mv$ is, the shorter $\\lambda$ is."],["Diffraction only happens to light.",false,"Electrons diffract too (p. 13)."]]},
@@ -178,18 +178,18 @@ M.chapter({
   ],
   steps:[
     {type:"read", title:"Light behaves as a wave in some experiments and as particles in others", ref:"p. 12", body:"<p>Einstein showed that light has a <b>wave-particle duality</b>:</p><ul><li><b>Diffraction</b>: light through a small hole spreads into bright and dark rings. Only waves interfere like that, so light is a wave.</li><li><b>The photoelectric effect</b>: light delivers its energy in single photons, $h\\nu$ each. So light is particles.</li></ul><p>Diffraction only shows up when the hole or slit is about as big as the wavelength. Ocean waves bend around a gap between rocks; they don't bend noticeably around a city block.</p>"},
-    {type:"read", title:"de Broglie: anything that moves has a wavelength", ref:"p. 13", body:"<p>In 1924 de Broglie turned the argument around: if light can act like particles, particles should act like waves. A particle of mass $m$ moving at speed $v$ has momentum $p = mv$ and a wavelength</p><div class=\"box def\"><b class=\"t\">de Broglie wavelength (p. 13)</b>$$\\lambda_{dB} = \\frac{h}{p} = \\frac{h}{mv}$$ Use SI units: kg, m s⁻¹, J s. Then $\\lambda$ comes out in metres.</div><p>Because $h$ is so small, $\\lambda$ is only noticeable when $mv$ is tiny, as for an electron. In 1927 a beam of electrons was diffracted by a thin metal foil, with the gaps between atoms acting as the holes. Electron microscopes use this wave behaviour every day.</p>"},
-    {type:"example", title:"An electron and a tennis ball", ref:"p. 14 (like Example 2-5)", ex:{q:"Find the de Broglie wavelength of (a) an electron moving at $1.20\\times10^{6}$ m s⁻¹ and (b) a 57.0 g tennis ball moving at 50.0 m s⁻¹.", steps:[
+    {type:"read", title:"de Broglie: anything that moves has a wavelength", ref:"p. 13", body:"<p>In 1924 de Broglie turned the argument around: if light can act like particles, particles should act like waves. A particle of mass $m$ moving at speed $v$ has momentum $p = mv$ and a wavelength</p><div class=\"box def\"><b class=\"t\">de Broglie wavelength (p. 13)</b>$$\\lambda_{dB} = \\frac{h}{p} = \\frac{h}{mv}$$ Use SI units: kg, m s⁻¹, J s. Then $\\lambda$ comes out in metres.</div><p>Because $h$ is so small, $\\lambda$ is only noticeable when $mv$ is tiny, as for an electron. In 1927 a beam of electrons was diffracted by a thin metal foil, with the gaps between atoms acting as the holes. Electron microscopes use this wave behaviour every day.</p><p><b>For the final:</b> de Broglie wavelength calculations (like Example 2-5) are not tested. You still need the idea: a smaller $mv$ means a longer wavelength, and wave behaviour only matters for tiny masses such as electrons.</p>"},
+    {type:"example", title:"An electron and a tennis ball", ref:"p. 14 (like Example 2-5)", body:"<p>Not tested on the final (no de Broglie wavelength calculations).</p>", ex:{q:"Find the de Broglie wavelength of (a) an electron moving at $1.20\\times10^{6}$ m s⁻¹ and (b) a 57.0 g tennis ball moving at 50.0 m s⁻¹.", steps:[
       {t:"(a) $\\lambda = \\dfrac{h}{m_e v} = \\dfrac{6.626\\times10^{-34}\\ \\mathrm{J\\,s}}{(9.109\\times10^{-31}\\ \\mathrm{kg})(1.20\\times10^{6}\\ \\mathrm{m\\,s^{-1}})}$",why:"1 J s = 1 kg m² s⁻¹, so the answer is in m."},
       {t:"$\\lambda = 6.06\\times10^{-10}\\ \\mathrm{m} = 606\\ \\mathrm{pm}$",why:"A few times the size of an atom: atoms in a crystal can diffract it."},
       {t:"(b) $m = 57.0\\ \\mathrm{g} = 0.0570\\ \\mathrm{kg}$",why:"The mass must be in kg."},
       {t:"$\\lambda = \\dfrac{6.626\\times10^{-34}}{(0.0570)(50.0)} = 2.32\\times10^{-34}\\ \\mathrm{m}$",why:"About $10^{24}$ times smaller than an atom. No hole could ever be that small, so the ball never shows wave behaviour."}], ans:"(a) $6.06\\times10^{-10}$ m (606 pm); (b) $2.32\\times10^{-34}$ m."}},
-    {type:"try", title:"de Broglie wavelength", gen:"M2C4.g.db-lambda"},
+    {type:"try", title:"de Broglie wavelength", gen:"M2C4.g.db-lambda", body:"<p>Not tested on the final.</p>"},
     {type:"explore", title:"Compare wavelengths across sizes", fig:"dbcalc", ref:"pp. 13-14", body:"<p>Pick the electron and slide its speed. Around $10^{6}$ to $10^{7}$ m s⁻¹ its wavelength is about the size of an atom: that is the range electron diffraction and electron microscopes use. Now pick the car. No speed brings its wavelength anywhere near the ruler's landmarks.</p>"},
     {type:"mcq", title:"Why electrons, not baseballs", q:"Why does wave behaviour matter for electrons in atoms but not for a thrown baseball?", opts:[["An electron's mass is so small that its wavelength is comparable to the size of an atom.",true,"$\\lambda = h/(mv)$ is only large when $mv$ is tiny."],["Baseballs travel too slowly to have a wavelength.",false,"Slower would actually make the wavelength longer; the huge mass is what makes it tiny."],["Only charged objects have a de Broglie wavelength.",false,"Any moving mass has one."]], after:"The notes put it this way (p. 13): a complete description of an electron in an atom must include wave-particle duality."},
     {type:"read", title:"An electron is neither a wave nor a particle", ref:"p. 13", body:"<p>How can one thing be a spread-out wave and a localized particle? The notes' answer: it is neither. It is something else, and our brains, built for everyday objects, have no picture for it.</p><p>Think of a cone in a closed box. Look through a hole in the top and you see a circle. Look through a hole in the side and you see a triangle. Both views are honest, and neither is the whole object. Waves and particles are two views of the electron, and which one you see depends on the experiment.</p>"},
     {type:"explore", title:"Fit a wave around an orbit", fig:"ring", ref:"pp. 9-13", body:"<p>This connects two formulas from the notes (the connection itself is not in the notes). A wave that runs around a circle must meet itself in step after one lap, so the circumference must hold a whole number of wavelengths: $2\\pi r = n\\lambda$. Put in $\\lambda = h/(mv)$ and you get Bohr's $mvr = n(h/2\\pi)$. The quantization Bohr had to assume falls out of the wave idea.</p>"},
-    {type:"try", title:"Speed for a given wavelength", gen:"M2C4.g.db-speed"},
+    {type:"try", title:"Speed for a given wavelength", gen:"M2C4.g.db-speed", body:"<p>Not tested on the final.</p>"},
     {type:"read", title:"Position and momentum can't both be known exactly", ref:"p. 15", body:"<p>Heisenberg realized that measuring a system disturbs it. For example (an illustration, not from the notes), to see where an electron is you have to bounce something off it, such as a photon, and that kick changes its momentum by an amount you can't know. His result:</p><div class=\"box def\"><b class=\"t\">Uncertainty principle (p. 15)</b>$$\\Delta x\\,\\Delta p \\ge \\frac{h}{4\\pi} \\qquad \\Delta p = m\\,\\Delta v$$</div><p>It's like finding a ball in a dark room by throwing tennis balls at it: the moment you hear a hit, you know where it was, but you've also knocked it somewhere new.</p><p>So an electron has no exact trajectory we could ever know, and Newton's laws are no use for atoms. Quantum theory asks a different question: <b>what is the most probable behaviour?</b></p>"},
     {type:"example", title:"How uncertain is an electron's speed in an atom?", ref:"p. 15", ex:{q:"An electron is confined to a region with $\\Delta x = 50.0$ pm, about the size of a hydrogen atom. What is the smallest possible uncertainty in its speed?", steps:[
       {t:"$\\Delta x = 50.0\\ \\mathrm{pm} = 5.00\\times10^{-11}\\ \\mathrm{m}$",why:"SI units."},
@@ -198,8 +198,8 @@ M.chapter({
       {t:"An uncertainty of more than a million metres per second.",why:"That is comparable to the speed itself: Bohr's model puts the $n = 1$ electron at about $2.2\\times10^{6}$ m s⁻¹ (standard value, not from the notes). So tracking a path is hopeless."}], ans:"$\\Delta v \\ge 1.16\\times10^{6}$ m s⁻¹."}},
     {type:"explore", title:"Squeeze the position, lose the speed", fig:"hup", ref:"pp. 10-15", body:"<p>Drag the point along the electron line. Every factor of 10 you gain in position costs a factor of 10 in speed. The proton line sits lower because its mass is about 1800 times larger: the same $\\Delta p$ means a much smaller $\\Delta v$.</p>"},
     {type:"try", title:"Uncertainty principle", gen:"M2C4.g.uncertainty"},
-    {type:"firstline", title:"Find the first mistake", q:"A student finds the de Broglie wavelength of a helium atom (4.003 g mol⁻¹) moving at 1500 m s⁻¹:", lines:["Mass of one atom: $m = \\dfrac{4.003\\ \\mathrm{g\\,mol^{-1}}}{6.022\\times10^{23}\\ \\mathrm{mol^{-1}}} = 6.647\\times10^{-24}$ g","$\\lambda = \\dfrac{h}{mv} = \\dfrac{6.626\\times10^{-34}}{(6.647\\times10^{-24})(1500)}$","$\\lambda = 6.65\\times10^{-14}$ m"], wrong:1, why:"The mass must be in kilograms: $6.647\\times10^{-27}$ kg. Then $\\lambda = 6.65\\times10^{-11}$ m = 66.5 pm."},
-    {type:"try", title:"Wavelength from kinetic energy", gen:"M2C4.g.from-ke"},
+    {type:"firstline", title:"Find the first mistake", body:"<p>Not tested on the final.</p>", q:"A student finds the de Broglie wavelength of a helium atom (4.003 g mol⁻¹) moving at 1500 m s⁻¹:", lines:["Mass of one atom: $m = \\dfrac{4.003\\ \\mathrm{g\\,mol^{-1}}}{6.022\\times10^{23}\\ \\mathrm{mol^{-1}}} = 6.647\\times10^{-24}$ g","$\\lambda = \\dfrac{h}{mv} = \\dfrac{6.626\\times10^{-34}}{(6.647\\times10^{-24})(1500)}$","$\\lambda = 6.65\\times10^{-14}$ m"], wrong:1, why:"The mass must be in kilograms: $6.647\\times10^{-27}$ kg. Then $\\lambda = 6.65\\times10^{-11}$ m = 66.5 pm."},
+    {type:"try", title:"Wavelength from kinetic energy", gen:"M2C4.g.from-ke", body:"<p>Not tested on the final.</p>"},
     {type:"formulas", title:"Formulas to know"}
   ]
 });

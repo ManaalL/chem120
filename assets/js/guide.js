@@ -157,7 +157,7 @@ function build(){
   panel.querySelector("form").addEventListener("submit",e=>{ e.preventDefault(); const q=input.value.trim(); if(!q) return; input.value=""; ask(q); });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&panel.classList.contains("open")) close(); });
   const chips=panel.querySelector(".tan-chips");
-  [["Quiz me",()=>ask("quiz me")],["Give me a problem",()=>ask("give me a problem")],["What should I study?",()=>ask("what should I study?")],["Test 2 countdown",()=>ask("how long until test 2")]].forEach(([t,f])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t; b.onclick=f; chips.append(b); });
+  [["Quiz me",()=>ask("quiz me")],["Give me a problem",()=>ask("give me a problem")],["What should I study?",()=>ask("what should I study?")],[(M.COURSE.test.label)+" countdown",()=>ask("how long until the test")]].forEach(([t,f])=>{ const b=document.createElement("button"); b.type="button"; b.textContent=t; b.onclick=f; chips.append(b); });
   greet();
 }
 function open(prefill){ build(); panel.classList.add("open"); if(prefill) ask(prefill); setTimeout(()=>input.focus(),50); }
@@ -233,7 +233,7 @@ function weak(){
 window.EV_WEAK=weak;
 function plan(){
   const w=weak().slice(0,5);
-  if(!w.length) return `<p>I don't have results for you yet. Try some problems, a mini exam, or rate yourself on the sample tests on the <a href="midterm.html#samples">Test 2 prep</a> page, and I'll tell you where to go back to.</p>`;
+  if(!w.length) return `<p>I don't have results for you yet. Try some problems, a mini exam, or rate yourself on the sample tests on the <a href="midterm.html#official">exam prep</a> page, and I'll tell you where to go back to.</p>`;
   return `<p>Based on your results, go back to these first:</p><ul>${w.map(t=>{ const L=M.chap(t.lid); return `<li><a href="${lecLink(t.lid)}">${L.num} ${rich(L.title)}</a> <span class="small muted">(${t.total?`${t.right} of ${t.total} right first try`:""}${t.shaky?`${t.total?", ":""}rated shaky or no idea`:""})</span></li>`; }).join("")}</ul><p>The full plan is on the <a href="midterm.html#plan">Test 2 prep</a> page.</p>`;
 }
 function countdown(){

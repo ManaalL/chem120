@@ -29,7 +29,7 @@ function drawPick(){
     unitRows.append(row); });
   const q=el("div",{class:"row",style:"gap:6px"}); q.append(el("span",{class:"small muted"},"Quick picks:"));
   C.assessments.filter(z=>z.chapters.some(id=>M.chap(id))).forEach(z=>q.append(el("button",{class:"sbtn",type:"button",onclick:()=>{ prefs.lecs=z.chapters.filter(id=>M.chap(id)); M.save(); drawPick(); }},`${M.assessLabel(z)} chapters`)));
-  q.append(el("button",{class:"sbtn",type:"button",onclick:()=>{ prefs.lecs=C.test.chapters.filter(id=>M.chap(id)); M.save(); drawPick(); }},"Everything on Test 2"));
+  q.append(el("button",{class:"sbtn",type:"button",onclick:()=>{ prefs.lecs=C.test.chapters.filter(id=>M.chap(id)); M.save(); drawPick(); }},"Everything on the "+C.test.label.toLowerCase()));
   q.append(el("button",{class:"sbtn",type:"button",onclick:()=>{ const w=(window.GUIDE&&GUIDE.weak?GUIDE.weak():[]).slice(0,3).map(t=>t.lid); if(w.length){ prefs.lecs=w; M.save(); drawPick(); } else alert("No results yet. Do a few problems first."); }},"My weakest 3"));
   unitRows.append(q);
 }

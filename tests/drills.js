@@ -15,7 +15,7 @@ const D=M.extras.drills||[]; let total=0;
 for(const d of D){ let nulls=0; if(!M.chap(d.lec)) F(d.id,"chapter "+d.lec+" missing"); texOK(d.how,d.id+" how");
   for(let k=1;k<=N;k++){ let q; try{ q=d.gen(M.rng(k*2654435761>>>0)); }catch(e){ F(`${d.id} seed ${k}`,"threw "+e.message); continue; }
     if(!q){ nulls++; continue; } total++; const w=`${d.id} seed ${k}`;
-    const all=[q.q,...q.opts.flat()].join(" | "); if(/undefined|NaN|\[object|Infinity/.test(all)) F(w,"bad text: "+all.slice(0,160));
+    const all=[q.q,...q.opts.flat()].join(" | "); if(/\bundefined\b|\bNaN\b|\[object|Infinity/.test(all)) F(w,"bad text: "+all.slice(0,160));
     if(q.opts.length<4) F(w,`only ${q.opts.length} options`);
     if(new Set(q.opts.map(o=>o[0])).size!==q.opts.length) F(w,"repeated option text");
     const nc=q.opts.filter(o=>o[1]).length; if(!q.multi && nc!==1) F(w,`${nc} correct options`);

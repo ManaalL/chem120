@@ -23,7 +23,7 @@ if(!QID){ /* ---------- hub ---------- */
     const lab=M.assessLabel(q);
     g.insertAdjacentHTML("beforeend",ready?`<a class="mod" href="quiz-${q.id.toLowerCase()}.html" style="--c:${c}"><div class="top"><span class="icon">${M.ICON.quiz}</span><div><div class="num">${M.fmtDate(q.date,{weekday:"short",month:"short",day:"numeric"})}${past?" · written":""}</div><h3>${lab}</h3></div></div><p style="margin:0;color:var(--ink2);font-size:.95rem">Adds chapters ${chs}. Covers ${esc(q.covers)}.</p><div class="prog">${best!=null?`<span>practice best: <b>${best}%</b></span>`:"<span>not practised yet</span>"}<span class="go">Open</span></div></a>`
       :`<div class="mod" style="--c:var(--ink2);opacity:.7"><div class="top"><span class="icon">${M.ICON.quiz}</span><div><div class="num">${M.fmtDate(q.date,{weekday:"short",month:"short",day:"numeric"})}</div><h3>${lab}</h3></div></div><p style="margin:0;color:var(--ink2);font-size:.95rem">Covers ${esc(q.covers)}. This page opens once those notes are added.</p></div>`); });
-  w.append(el("p",{class:"muted",style:"margin-top:18px",html:`For Test 2, use <a href="midterm.html">Test 2 prep</a>: full practice tests, the course-notes examples, your mistake log and a study plan.`}));
+  w.append(el("p",{class:"muted",style:"margin-top:18px",html:`For the ${esc(C.test.label.toLowerCase())}, use <a href="midterm.html">${esc(C.test.label)} prep</a>: full practice tests, the course-notes examples, your mistake log and a study plan.`}));
   M.footer(); return;
 }
 
