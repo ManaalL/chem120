@@ -15,7 +15,9 @@ function mc(q,right,wrongs,extra={}){ const seen=new Set([right[0]]), w=[]; for(
 /* numeric wrong options from mistakes, padded with plain multiples so there are always four */
 function numWrongs(v,u,list){ const out=list.filter(([x])=>isFinite(x)&&x>0).map(([x,why])=>[fx(x,u),why]); [2,0.5,3,1/3,10].forEach(f=>out.push([fx(v*f,u),"Check each step: this is not what $PV = nRT$ gives with the data in matching units."])); return out; }
 const term=(c,s,st)=>`${c!==1?c:""}${s}(${st})`;
-const eq=(sp,co,st,nr)=>`$\\ce{${sp.slice(0,nr).map((s,i)=>term(co[i],s,st[i])).join(" + ")} -> ${sp.slice(nr).map((s,i)=>term(co[nr+i],s,st[nr+i])).join(" + ")}}$`;
+/* an equation; long ones are split over two display lines so they fit a phone */
+const split=(L,Rr)=>(L+Rr).replace(/\s/g,"").length>30?`$$\\begin{aligned}&\\ce{${L} ->}\\\\&\\qquad\\ce{${Rr}}\\end{aligned}$$`:`$\\ce{${L} -> ${Rr}}$`;
+const eq=(sp,co,st,nr)=>split(sp.slice(0,nr).map((s,i)=>term(co[i],s,st[i])).join(" + "),sp.slice(nr).map((s,i)=>term(co[nr+i],s,st[nr+i])).join(" + "));
 
 const TRUE_S=[
   ["A real gas comes closest to ideal behaviour at high temperature and low pressure.","Fast molecules far apart: attractions and molecular size hardly matter (Module 6, p. 2)."],
@@ -66,7 +68,7 @@ const DEC=[
   {s:"Pb(NO3)2",c:2,gas:[["NO2",4],["O2",1]],other:[["PbO",2]]},
   {s:"(NH4)2CO3",c:1,gas:[["NH3",2],["CO2",1],["H2O",1]],other:[]}
 ];
-const decEq=r=>{ const t=(c,f,st)=>`${c!==1?c:""}${f}(${st})`; return `$\\ce{${t(r.c,r.s,"s")} -> ${[...r.other.map(([f,c])=>t(c,f,"s")),...r.gas.map(([f,c])=>t(c,f,"g"))].join(" + ")}}$`; };
+const decEq=r=>{ const t=(c,f,st)=>`${c!==1?c:""}${f}(${st})`; return split(t(r.c,r.s,"s"),[...r.other.map(([f,c])=>t(c,f,"s")),...r.gas.map(([f,c])=>t(c,f,"g"))].join(" + ")); };
 
 C120.addDrills([
 {id:"D.m6.ideal-behaviour", lec:"M6C1", title:"Ideal gas assumptions and when a gas is close to ideal", ref:"Module 6, pp. 1-2",
@@ -115,7 +117,7 @@ C120.addDrills([
   let m,nG,V; do{ m=+s3(R.sig(1.00,60.0,3)); nG=m/mm(K)*r.co[r.g]/r.co[r.k]; V=nG*Rv*T/P; }while(V<0.3||V>90);
   const gasR=r.g<r.nr, kR=r.k<r.nr;
   return mc(`${eq(r.sp,r.co,r.st,r.nr)}<br>What volume of $\\ce{${G}}$, measured at ${tC} °C and ${s3(P)} ${u}, is ${gasR?"consumed":"produced"} when ${s3(m)} g of $\\ce{${K}}$ ${kR?"reacts":"forms"}? Choose the closest answer.`,
-    [fx(V,"L"),`$n_{\\ce{${K}}} = ${s3(m)}/${mmT(K)} = ${C120.toSig(m/mm(K),4)}$ mol; $n_{\\ce{${G}}} = \\times\\frac{${r.co[r.g]}}{${r.co[r.k]}} = ${C120.toSig(nG,4)}$ mol; $V = \\frac{nRT}{P} = ${s3(V)}$ L.`],
+    [fx(V,"L"),`$n_{\\ce{${K}}} = ${s3(m)}/${mmT(K)} = ${C120.toSig(m/mm(K),4)}$ mol; $n_{\\ce{${G}}} = ${C120.toSig(m/mm(K),4)}\\times\\frac{${r.co[r.g]}}{${r.co[r.k]}} = ${C120.toSig(nG,4)}$ mol; $V = \\frac{nRT}{P} = ${s3(V)}$ L.`],
     numWrongs(V,"L",[[V*r.co[r.k]/r.co[r.g],"The mole ratio was left out."],[V*(r.co[r.k]/r.co[r.g])**2,"The mole ratio is upside down."],[V*Math.max(tC,1)/T,"Use the kelvin temperature."],[atm?V*RK/RA:V*RA/RK,"$R$ does not match the pressure unit."],[m*Rv*T/P,"The grams were used as if they were moles."]])); }},
 
 {id:"D.m6.volume-ratio", lec:"M6C2", title:"Volume ratios and the limiting reagent for gases", ref:"Module 6, p. 7",
