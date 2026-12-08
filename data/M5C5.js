@@ -118,7 +118,7 @@ M.chapter({
             else { g+=ln(280,y)+ar(280,y,n)+tx(310,y+5,NM[k],"start",12); } });
           g+=`<text x="280" y="20" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">${r.p1?"":r.mixed?"order for Li₂ to N₂: π2p below σ2p":"order for O₂ and F₂: σ2p below π2p"}</text></svg>`;
           svgHost.innerHTML=g;
-          out.innerHTML=M.rich(`$${spTeX(el,q)}$: ${r.ne} ${r.p1?"":"valence "}electrons. $${moConfig(r)}$. Bond order ${boWork(r)}. ${r.unp} unpaired: <b>${r.unp?"paramagnetic":"diamagnetic"}</b>.${r.bo<=0?" Bond order 0: not expected to be stable.":""}`);
+          out.innerHTML=M.rich(`$${spTeX(el,q)}$: ${r.ne} ${r.p1?"":"valence "}electron${r.ne===1?"":"s"}. $${moConfig(r)}$. Bond order ${boWork(r)}. ${r.unp} unpaired: <b>${r.unp?"paramagnetic":"diamagnetic"}</b>.${r.bo<=0?" Bond order 0: not expected to be stable.":""}`);
         }
         draw();
       }}
@@ -139,7 +139,7 @@ M.chapter({
         return {prompt:`According to MO theory, how many unpaired electrons does $${spTeX(el,q)}$ have, and is it paramagnetic or diamagnetic?`,
           parts:[{label:"Unpaired electrons",answer:{type:"int",value:r.unp}},{label:"Magnetism",answer:{type:"mc",options:["paramagnetic","diamagnetic"],correct:r.unp?0:1,keep:true}}],
           hint:"Use the order for that element (π2p below σ2p for Li to N; σ2p below π2p for O and F). The two π orbitals of a level fill singly before pairing (Hund).",
-          steps:[`${r.ne} ${r.p1?"":"valence "}electrons; diagram: ${ord(r)}.`,`$${moConfig(r)}$`,`${r.unp} unpaired: ${r.unp?"paramagnetic":"diamagnetic"}.`],
+          steps:[`${r.ne} ${r.p1?"":"valence "}electron${r.ne===1?"":"s"}; diagram: ${ord(r)}.`,`$${moConfig(r)}$`,`${r.unp} unpaired: ${r.unp?"paramagnetic":"diamagnetic"}.`],
           answerTeX:`${r.unp} unpaired, ${r.unp?"paramagnetic":"diamagnetic"}`};
       }},
     {id:"M5C5.g.config", title:"Pick the MO configuration", skill:"Use the right energy order", ref:"pp. 14-16",
@@ -154,10 +154,10 @@ M.chapter({
       }},
     {id:"M5C5.g.rank", title:"Rank species by bond order, length or strength", skill:"Bond order → bond length and energy", ref:"pp. 13-16",
       gen(R,d){
-        let S; for(let t=0;t<100;t++){ const el=R.pick(["B","C","N","O","F","Li","He","H"]); const qs=R.shuffle([-2,-1,0,1,2]).slice(0,3); S=qs.map(q=>[el,q,mo(el,q)]); if(S.every(x=>x[2].ne>=1&&!x[2].over)&&new Set(S.map(x=>x[2].bo)).size===3&&(d>1||qs.every(q=>Math.abs(q)<=1))) break; }
+        let S; for(let t=0;t<100;t++){ const el=R.pick(["B","C","N","O","F","Li","He","H"]); const qs=R.shuffle([-2,-1,0,1,2]).slice(0,3); S=qs.map(q=>[el,q,mo(el,q)]); if(S.every(x=>x[2].ne>=1&&!x[2].over&&x[2].bo>0)&&new Set(S.map(x=>x[2].bo)).size===3&&(d>1||qs.every(q=>Math.abs(q)<=1))) break; }
+        if(!(S.every(x=>x[2].ne>=1&&!x[2].over&&x[2].bo>0)&&new Set(S.map(x=>x[2].bo)).size===3)) S=[1,0,-1].map(q=>["O",q,mo("O",q)]);
         const what=d===1?"bo":R.pick(["bo","len","str"]);
         const sorted=S.slice().sort((a,b)=>what==="len"?b[2].bo-a[2].bo:a[2].bo-b[2].bo);
-        if(!(S.every(x=>x[2].ne>=1&&!x[2].over)&&new Set(S.map(x=>x[2].bo)).size===3)) S=[1,0,-1].map(q=>["O",q,mo("O",q)]);
         const lab=x=>`$${spTeX(x[0],x[1])}$`; const seq=arr=>arr.map(lab).join(" < ");
         const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.map(i=>sorted[i]));
         const right=seq(sorted); const head={bo:"lowest to highest bond order",len:"shortest to longest bond",str:"weakest to strongest bond"}[what];
@@ -169,7 +169,7 @@ M.chapter({
       }},
     {id:"M5C5.g.change", title:"Add or remove an electron", skill:"Which MO changes, and what happens to the bond", ref:"p. 16",
       gen(R,d){
-        const el=R.pick(d===1?["N","O","F","C"]:["B","C","N","O","F","Li","H","He"]); const add=el!=="He"&&R.int(0,1)===1;
+        const el=R.pick(d===1?["N","O","F","C"]:["B","C","N","O","F","Li","H"]); const add=R.int(0,1)===1;
         const r=mo(el,0), r2=mo(el,add?-1:1); const h=homo(r);
         let k; if(add){ k=null; for(const [kk,n] of r.occ){ if(n<LV[kk].cap){ k=kk; break; } } } else k=h;
         const NM={s1:"\\sigma_{1s}",s1x:"\\sigma^*_{1s}",s2:"\\sigma_{2s}",s2x:"\\sigma^*_{2s}",p:"\\pi_{2p}",sp:"\\sigma_{2p}",px:"\\pi^*_{2p}",spx:"\\sigma^*_{2p}"};

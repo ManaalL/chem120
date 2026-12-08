@@ -120,13 +120,13 @@ M.chapter({
         }
         const pairs=d===1?[["atm","kPa"],["kPa","atm"]]:d===2?[["mmHg","atm"],["Torr","atm"],["mmHg","kPa"],["Torr","kPa"],["kPa","atm"]]:[["bar","atm"],["bar","kPa"],["mmHg","kPa"],["atm","kPa"],["kPa","atm"]];
         const [from,to]=R.pick(pairs);
-        const x=from==="atm"?R.sig(0.150,9.50,3):from==="kPa"?R.sig(15.0,950,3):from==="bar"?R.sig(0.200,9.50,3):R.int(150,1500);
+        const x=from==="atm"?R.sig(0.150,9.50,3):from==="kPa"?R.sig(15.0,950,3):from==="bar"?R.sig(0.200,9.50,3):+s3(R.int(150,1500));
         const kPa=x*TO_KPA[from], ans=to==="kPa"?kPa:kPa/101.325;
         const f=to==="kPa"?(from==="atm"?"\\frac{101.325\\ \\mathrm{kPa}}{1\\ \\mathrm{atm}}":from==="bar"?"\\frac{100\\ \\mathrm{kPa}}{1\\ \\mathrm{bar}}":`\\frac{101.325\\ \\mathrm{kPa}}{760\\ \\mathrm{${from}}}`)
           :(from==="kPa"?"\\frac{1\\ \\mathrm{atm}}{101.325\\ \\mathrm{kPa}}":from==="bar"?"\\frac{1\\ \\mathrm{atm}}{1.01325\\ \\mathrm{bar}}":`\\frac{1\\ \\mathrm{atm}}{760\\ \\mathrm{${from}}}`);
         return {prompt:`Convert ${s3(x)} ${from} to ${to}.`, answer:{type:"num",value:ans,unit:to,sf:3},
           hint:"Data sheet: $1\\ \\mathrm{atm} = 101.325\\ \\mathrm{kPa} = 1.01325\\ \\mathrm{bar} = 760\\ \\mathrm{Torr} = 760\\ \\mathrm{mmHg}$, and $1\\ \\mathrm{bar} = 100\\ \\mathrm{kPa}$.",
-          steps:[`$${q(x,3,from)}\\times${f} = ${q(ans,3,to)}$`,`Check the size: ${to==="kPa"?"a kPa is a small unit next to an atm or a bar, but a big one next to a Torr":"an atm is a large unit, so the number gets smaller unless you start from a bar"}.`],
+          steps:[`$${q(x,3,from)}\\times${f} = ${q(ans,3,to)}$`,`Check the size: ${to==="kPa"?"a kPa is a small unit next to an atm or a bar, but a big one next to a Torr":"an atm is bigger than a kPa, a Torr or a bar, so the number in atm is smaller"}.`],
           answerTeX:`$${q(ans,3,to)}$`, verify:{value:to==="kPa"?x*TO_ATM[from]*101.325:x*TO_ATM[from]}};
       })},
     {id:"M6C1.g.ideal-solve", title:"Solve PV = nRT for any variable", skill:"Ideal gas law with unit conversions", ref:"pp. 2, 4",
@@ -164,7 +164,7 @@ M.chapter({
     {id:"M6C1.g.two-states", title:"Change the conditions of a gas sample", skill:"Use P1V1/T1 = P2V2/T2", ref:"p. 4",
       gen:guard(function(R,d){
         const pu=R.pick(d===1?["kPa","atm"]:["kPa","atm","mmHg"]);
-        const pr=u=>u==="kPa"?R.sig(60,400,3):u==="atm"?R.sig(0.500,4.00,3):R.int(400,2500);
+        const pr=u=>u==="kPa"?R.sig(60,400,3):u==="atm"?R.sig(0.500,4.00,3):+s3(R.int(400,2500));
         const V1=R.sig(0.500,20.0,3), P1=pr(pu);
         const t1=R.int(-20,60), t2=R.int(-30,250);
         if(d===1){ const mode=R.pick(["boyle","charles","gay"]);
@@ -250,7 +250,7 @@ M.chapter({
     {type:"try", title:"Solve the ideal gas law", gen:"M6C1.g.ideal-solve"},
     {type:"read", title:"What the law predicts, and when it fails", ref:"p. 2", body:"<p>Read $PV = nRT$ as proportions, holding everything else still:</p><ul><li>Heat a balloon ($P$, $n$ fixed): $V$ grows with $T$.</li><li>Squeeze a syringe ($T$, $n$ fixed): $P$ rises as $V$ falls.</li><li>Pump air into a tire ($T$, $V$ fixed): $P$ rises with $n$.</li></ul><p>The ideal model ignores the size of molecules and the forces between them. That is fine when the molecules are far apart and fast. It fails when they are crowded together (<b>very high pressure</b>) or slow enough to stick for a moment (<b>very low temperature</b>), close to where the gas would condense.</p><p>So a gas is most nearly ideal at <b>high temperature and low pressure</b>.</p>"},
     {type:"explore", title:"Pressure and volume trade off", fig:"isotherm", ref:"p. 2", body:"<p>Move the point to half the volume and the pressure doubles. Raise the temperature and every point on the curve moves up: hotter gas pushes harder at the same volume.</p>"},
-    {type:"mcq", title:"Close to ideal", q:"For which sample would $PV = nRT$ give the least accurate prediction?", opts:[["Ammonia at 200 K and 40 atm",true,"Low temperature and high pressure together: molecules are slow and crowded, so attractions and their own volume matter."],["Helium at 500 K and 1 atm",false,"High temperature, low pressure: very close to ideal."],["Nitrogen at 300 K and 0.1 atm",false,"Low pressure: molecules are far apart."],["Argon at 600 K and 2 atm",false,"Hot and at modest pressure: close to ideal."]], after:"Deviations are largest at very high pressure or very low temperature (p. 2). Module 6.2 measures how big they are."},
+    {type:"mcq", title:"Close to ideal", q:"For which sample would $PV = nRT$ give the least accurate prediction?", opts:[["Methane at 200 K and 40 atm",true,"Low temperature and high pressure together: molecules are slow and crowded, so attractions and their own volume matter."],["Helium at 500 K and 1 atm",false,"High temperature, low pressure: very close to ideal."],["Nitrogen at 300 K and 0.1 atm",false,"Low pressure: molecules are far apart."],["Argon at 600 K and 2 atm",false,"Hot and at modest pressure: close to ideal."]], after:"Deviations are largest at very high pressure or very low temperature (p. 2). Chapter 6.4 (Real gases) looks at how big they are."},
     {type:"example", title:"Same gas, new conditions", ref:"p. 4 (like Example 6-2)", ex:{q:"A weather balloon holds 12.0 L of helium at 22 °C and 99.5 kPa. It rises to where the temperature is −18 °C and the pressure is 62.0 kPa. What is its volume there?", steps:[
       {t:"$\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$ since $n$ does not change",why:"Both sides equal $nR$ (handwritten beside Example 6-2)."},
       {t:"$T_1 = 22 + 273.15 = 295.15\\ \\mathrm{K}$; $T_2 = -18 + 273.15 = 255.15\\ \\mathrm{K}$",why:"Kelvin, always."},
