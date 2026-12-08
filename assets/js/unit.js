@@ -144,7 +144,7 @@ function practice(){
   const db=M.db(); const prefs=db.prefs["practice-"+UID]||(db.prefs["practice-"+UID]={lecs:LECS.map(L=>L.id),diff:2});
   prefs.lecs=prefs.lecs.filter(id=>M.chap(id)); if(!prefs.lecs.length) prefs.lecs=LECS.map(L=>L.id);
   const top=el("div",{class:"card"});
-  top.append(el("h2",{},"Endless practice"),el("p",{class:"muted"},"New numbers every time. Pick chapters and a difficulty. Wrong first tries go to your mistake log on the Test 2 prep page, so you can redo them with the same numbers."));
+  top.append(el("h2",{},"Endless practice"),el("p",{class:"muted"},"New numbers every time. Pick chapters and a difficulty. Wrong first tries go to your mistake log on the exam prep page, so you can redo them with the same numbers."));
   const chips=el("div",{class:"chips",style:"margin:6px 0 10px"});
   LECS.forEach(L=>{ const b=el("button",{class:"chip lec",type:"button","aria-pressed":String(prefs.lecs.includes(L.id)),title:L.title},L.num); b.onclick=()=>{ const i=prefs.lecs.indexOf(L.id); if(i>=0){ if(prefs.lecs.length>1) prefs.lecs.splice(i,1); } else prefs.lecs.push(L.id); b.setAttribute("aria-pressed",String(prefs.lecs.includes(L.id))); M.save(); }; chips.append(b); });
   top.append(chips);

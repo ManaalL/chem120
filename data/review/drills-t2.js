@@ -110,7 +110,7 @@ C120.addDrills([
   return mc(`Of these jumps in a hydrogen atom, which one goes with the photon of <b>${want}</b>?`,[labs[k],`Compare $\\left|\\frac{1}{n_1^2}-\\frac{1}{n_2^2}\\right|$: ${set.ps.map(([a,b],i)=>`${a}→${b}: ${gs[i].toFixed(3)}`).join(", ")}. ${small?"Smallest gap: smallest energy, longest wavelength.":"Biggest gap: largest energy, shortest wavelength."} Only $n$ matters in hydrogen.`],
     set.ps.map((p,i)=>i===k?null:[labs[i],`Gap ${gs[i].toFixed(3)} $R_H$, not the ${small?"smallest":"biggest"}.`]).filter(Boolean)); }},
 
-{id:"D.debroglie", lec:"M2C4", title:"de Broglie wavelength of an electron or a molecule", ref:"Module 2, pp. 12-14",
+{id:"D.debroglie", lec:"M2C4", notOn:["FX"], title:"de Broglie wavelength of an electron or a molecule", ref:"Module 2, pp. 12-14",
  how:`<p>$\\lambda = \\frac{h}{mv}$, with $m$ in kg, $v$ in m s$^{-1}$, $\\lambda$ in m (1 J = 1 kg m$^2$ s$^{-2}$).</p><ol><li>For a molecule, find the mass of <b>one</b> molecule: molar mass in kg mol$^{-1}$ divided by $N_A$.</li><li>Rearrange if they give $\\lambda$: $v = \\frac{h}{m\\lambda}$.</li><li>Convert nm or pm to m before you divide.</li></ol><p>Common traps: grams instead of kg (off by 1000), forgetting $N_A$ (off by $6\\times10^{23}$), and upside-down answers.</p>`,
  gen(R){ const {h,NA,me}=K(); const sp=R.pick(["electron","H2","He","N2","O2","Ar","CO2","CH4"]);
   const isE=sp==="electron"; const M=isE?null:CH().mm(sp); const m=isE?me:M*1e-3/NA; const name=isE?"An electron":`A $\\ce{${sp}}$ molecule (molar mass ${M.toFixed(2)} g mol$^{-1}$)`;
