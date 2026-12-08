@@ -183,7 +183,7 @@ M.chapter({
         const donors=KEYS.filter(k=>CAT(k)===2), none=KEYS.filter(k=>!hasNOF(k)&&/H/.test(DB[k][0]));
         const dis=R.shuffle([...R.shuffle(donors).slice(0,2),...R.shuffle(none).slice(0,2)]); const opts=R.shuffle([ans,...dis]);
         return {prompt:"Which molecule has a lone pair on N, O or F that could <b>accept</b> a hydrogen bond from water, but cannot hydrogen bond with another molecule of itself?",
-          answer:{type:"mc",options:opts.map(k=>`${F(k)} (${NAME(k)})`),correct:opts.indexOf(ans),why:opts.map(k=>k===ans?`It has a lone pair on ${/N/.test(DB[k][0])?"N":/F/.test(DB[k][0])?"F":"O"}, but ${WHYP(k)}.`:CAT(k)===2?`It has H on N, O or F, so it hydrogen bonds with itself.`:`It has no N, O or F, so no lone pair can accept an H bond.`)},
+          answer:{type:"mc",options:opts.map(k=>`${F(k)} (${NAME(k)})`),correct:opts.indexOf(ans),why:opts.map(k=>k===ans?`It has a lone pair on ${/N/.test(DB[k][0])?"N":/F/.test(DB[k][0])?"F":"O"}, but ${WHYP(k)}.`:CAT(k)===2?`It has H on N, O or F, so it hydrogen bonds with itself.`:`It has no N, O or F, so it has no lone pair on N, O or F to accept an H bond.`)},
           hint:"Donor: H bonded to N, O or F. Acceptor: a lone pair on N, O or F. You want an acceptor with no donor.",
           steps:["To hydrogen bond with itself, a molecule needs both an H on N, O or F and a lone pair on N, O or F (p. 18).",`${F(ans)} has the lone pair but ${WHYP(ans)}.`,"Water can supply the O–H, so the two can hydrogen bond with each other, but the pure liquid cannot."],
           answerTeX:F(ans)};

@@ -104,7 +104,7 @@ const PAIRS=[];
     const near=E(x)<=E(y)+2&&E(x)>=E(y)-6;
     if(CAT(x)===1&&CAT(y)===0&&near) PAIRS.push([x,y,0]);
     else if(CAT(x)===2&&CAT(y)===1&&near) PAIRS.push([x,y,2]);
-    else if(CAT(x)===CAT(y)&&E(x)>=2*E(y)&&BP(x)-BP(y)>=40) PAIRS.push([x,y,1]); } })();
+    else if(CAT(x)===CAT(y)&&x!=="glycol"&&E(x)>=2*E(y)&&BP(x)-BP(y)>=40) PAIRS.push([x,y,1]); } })();  /* glycol left out of the LDF pairs: Example 6-14 credits its two O–H groups (more H bonding), so LDF alone would be arguable */
 const FORCE=["dipole-dipole forces","London dispersion forces","hydrogen bonding"];
 
 M.chapter({
@@ -126,7 +126,7 @@ M.chapter({
     {id:"M6C6.f.dentate", name:"Bidentate vs monodentate H bonds (Digging Deeper)", tex:"\\text{fumaric acid (trans): bidentate} > \\text{maleic acid (cis): monodentate + intramolecular}", kind:"rule", note:"So fumaric acid has the higher melting point: the cis isomer does not always win. Not tested on the final.", ref:"p. 25", notOn:["FX"]}
   ],
   glossary:[
-    {id:"M6C6.t.isomer", term:"Isomers", def:"Compounds with the same molecular formula but different structures, such as cis- and trans-1,2-dichloroethene.", ref:"p. 24"},
+    {id:"M6C6.t.isomer", term:"Isomers", def:"Compounds with the same molecular formula but different structures, such as cis- and trans-1,2-dichloroethene.", ref:"p. 22"},
     {id:"M6C6.t.cis", term:"cis (Z) and trans (E)", def:"In a C=C compound, cis puts the two matching groups on the same side of the double bond; trans puts them on opposite sides. cis-1,2-dichloroethene is polar; trans is nonpolar.", ref:"p. 22"},
     {id:"M6C6.t.bident", term:"Bidentate and monodentate H bonds", def:"Bidentate: two H bonds between the same pair of molecules (two binding sites). Monodentate: one. From the p. 25 Digging Deeper (not tested).", ref:"p. 25"},
     {id:"M6C6.t.dhvap", term:"Enthalpy of vaporization", def:"The energy needed to turn a liquid into a gas. It is larger when the intermolecular attractions are stronger.", ref:"p. 25"}
@@ -180,7 +180,7 @@ M.chapter({
         const cand=[byE,rev,...R.shuffle(perms)].map(ord).filter((t,i,a)=>t!==right&&a.indexOf(t)===i);
         const opts=R.shuffle([right,...cand.slice(0,4)]);
         return {prompt:`Which list puts these in order of <b>increasing</b> boiling point: ${R.shuffle(keys).map(F).join(", ")}?`,
-          answer:{type:"mc",options:opts,correct:opts.indexOf(right),why:opts.map(o=>o===right?S.why:o===ord(byE)?"Ordered by electron count only: it misses the hydrogen bonding.":o===ord(rev)?"This is decreasing boiling point.":"Not the right order.")},
+          answer:{type:"mc",options:opts,correct:opts.indexOf(right),why:opts.map(o=>o===right?S.why:o===ord(byE)?"Ordered by electron count only: it ignores which kinds of force each one has.":o===ord(rev)?"This is decreasing boiling point.":"Not the right order.")},
           hint:"First look for hydrogen bonding or a polar molecule. Then, among molecules with the same forces, the larger one boils higher.",
           steps:[`Forces: ${keys.map(k=>`${F(k)} ${CATS[CAT(k)]}`).join("; ")}.`,S.why,`Increasing boiling point: ${right}.`,`Boiling points: ${keys.map(k=>`${F(k)} ${bpTxt(k)}`).join(", ")} (* standard value, not from the notes).`],
           answerTeX:right};

@@ -1,6 +1,7 @@
 /* Final exam drills for Modules 2, 3 and 4: question types the official sample final asks that the Test 2 drills don't cover.
    Same format as drills-t2.js. Written for this site; no official question is reproduced.
-   Ionic radii in D.fx.lattice are standard values (not from the notes), used only to decide which lattice energy is larger. */
+   Ionic radii in D.fx.lattice are standard values (not from the notes), used only to decide which lattice energy is larger.
+   MgF2 is left out of D.fx.lattice: its measured lattice energy beats BaS even though BaS has the larger charge product. */
 (function(){
 const CH=()=>C120.chem, K=()=>C120.chem.CONST;
 const sci=(v,sf=3)=>{ const [m,e]=Number(v).toExponential(sf-1).split("e"); return +e===0?m:`${m}\\times10^{${+e}}`; };
@@ -16,7 +17,7 @@ const POLAR=[["H2O","bent: the two O–H dipoles don't cancel"],["NH3","trigonal
 const NONPOLAR=[["CO2","linear: the two C=O dipoles cancel"],["CH4","tetrahedral with four identical bonds"],["BF3","trigonal planar with three identical bonds"],["SF6","octahedral with six identical bonds"],["XeF4","square planar: opposite dipoles cancel"],["PCl5","trigonal bipyramidal with identical bonds"],["CCl4","tetrahedral with four identical bonds"],["CS2","linear and symmetric"],["BeCl2","linear and symmetric"],["XeF2","linear: the lone pairs sit around the middle and the two dipoles cancel"],["SO3","trigonal planar and symmetric"]];
 const COV=["CO2","H2O","NH3","CH4","SO2","PCl3","HCl","N2O","CCl4","SF6","H2S","OF2","NO2"], ION=["NaCl","MgO","KBr","CaF2","Li2O","Al2O3","NH4Cl","K2SO4","NaNO3","BaCl2"];
 const RAD={"Li+":76,"Na+":102,"K+":138,"Rb+":152,"Mg^2+":72,"Ca^2+":100,"Sr^2+":118,"Ba^2+":135,"F-":133,"Cl-":181,"Br-":196,"I-":220,"O^2-":140,"S^2-":184};
-const SALTS=[["LiF","Li+","F-"],["NaF","Na+","F-"],["NaCl","Na+","Cl-"],["KCl","K+","Cl-"],["KBr","K+","Br-"],["RbI","Rb+","I-"],["NaI","Na+","I-"],["MgO","Mg^2+","O^2-"],["CaO","Ca^2+","O^2-"],["SrO","Sr^2+","O^2-"],["BaS","Ba^2+","S^2-"],["MgF2","Mg^2+","F-"],["CaCl2","Ca^2+","Cl-"],["Na2O","Na+","O^2-"],["K2S","K+","S^2-"],["CaS","Ca^2+","S^2-"]];
+const SALTS=[["LiF","Li+","F-"],["NaF","Na+","F-"],["NaCl","Na+","Cl-"],["KCl","K+","Cl-"],["KBr","K+","Br-"],["RbI","Rb+","I-"],["NaI","Na+","I-"],["MgO","Mg^2+","O^2-"],["CaO","Ca^2+","O^2-"],["SrO","Sr^2+","O^2-"],["BaS","Ba^2+","S^2-"],["CaCl2","Ca^2+","Cl-"],["Na2O","Na+","O^2-"],["K2S","K+","S^2-"],["CaS","Ca^2+","S^2-"]];
 const chg=i=>{ const m=i.match(/\^?(\d?)([+-])$/); return (m[1]?+m[1]:1)*(m[2]==="+"?1:-1); };
 
 C120.addDrills([
@@ -30,23 +31,23 @@ C120.addDrills([
   return mc("Which list is in order of <b>increasing wavelength</b>?",[T(four),"Gamma, X-ray, UV, visible, IR, microwave, radio: shortest to longest."],[[T(four.slice().reverse()),"That is increasing frequency (decreasing wavelength)."],[T([four[1],four[0],four[2],four[3]]),"Check the first two."],[T([four[0],four[2],four[1],four[3]]),"Check the middle two."],[T([four[0],four[1],four[3],four[2]]),"Check the last two."]]); }},
 
 {id:"D.fx.threshold", lec:"M2C2", title:"Photoelectric effect: threshold wavelength and kinetic energy", ref:"Module 2, pp. 5-7",
- how:`<p>A photon frees an electron only if $h\\nu$ is at least the work function $\\Phi$ (the minimum energy to remove one electron). At the threshold, $h\\nu_0 = \\Phi$, so</p><p>$$\\lambda_0 = \\frac{hc}{\\Phi}$$</p><p>Above threshold, the extra goes into kinetic energy: $E_k = h\\nu - \\Phi$. If $\\Phi$ is given per mole (kJ mol$^{-1}$), divide by $N_A$ (and convert kJ to J) to get the energy for one electron first.</p>`,
+ how:`<p>A photon frees an electron only if $h\\nu$ is at least the work function $w$ (the minimum energy to remove one electron). At the threshold, $w = h\\nu_0 = hc/\\lambda_0$, so</p><p>$$\\lambda_0 = \\frac{hc}{w}$$</p><p>Above threshold, the extra goes into kinetic energy: $E_{\\text{photon}} = w + (KE)_{e^-}$, so $(KE)_{e^-} = h\\nu - w$. If $w$ is given per mole (kJ mol$^{-1}$), divide by $N_A$ (and convert kJ to J) to get the energy for one electron first.</p>`,
  gen(R){ const {h,c,NA}=K(); const perMol=R()<0.5; const phiJ=R.sig(3.0e-19,8.0e-19,3); const phiK=phiJ*NA/1000;
   const given=perMol?`$${phiK.toFixed(0)}$ kJ mol$^{-1}$`:`$${sci(phiJ,3)}$ J`;
   const phi=perMol?(+phiK.toFixed(0))*1000/NA:phiJ;
   if(R()<0.6){ const lam=h*c/phi*1e9; const nm=x=>`${x.toFixed(0)} nm`;
-    return mc(`A metal has a work function of ${given}. What is the longest wavelength of light that can eject electrons from it? Choose the closest answer.`,[nm(lam),`${perMol?`One electron: $\\frac{${phiK.toFixed(0)}\\times10^3}{6.022\\times10^{23}} = ${sci(phi,4)}$ J. `:""}$\\lambda_0 = \\frac{hc}{\\Phi} = \\frac{(6.626\\times10^{-34})(2.998\\times10^{8})}{${sci(phi,4)}} = ${sci(lam*1e-9,3)}$ m.`],
-      [[nm(lam/2),"Not $hc/\\Phi$."],[nm(lam*1.5),"Not $hc/\\Phi$."],[perMol?`$${sci(h*c/(phiK*1000)*1e9,3)}$ nm`:nm(lam*0.75),perMol?"The per-mole value was used without dividing by $N_A$.":"Not $hc/\\Phi$."],[nm(c/(phi/h)*1e9*0.5),"Check the arithmetic."],[nm(lam*2),"Not $hc/\\Phi$."]]); }
+    return mc(`A metal has a work function of ${given}. What is the longest wavelength of light that can eject electrons from it? Choose the closest answer.`,[nm(lam),`${perMol?`One electron: $\\frac{${phiK.toFixed(0)}\\times10^3}{6.022\\times10^{23}} = ${sci(phi,4)}$ J. `:""}$\\lambda_0 = \\frac{hc}{w} = \\frac{(6.626\\times10^{-34})(2.998\\times10^{8})}{${sci(phi,4)}} = ${sci(lam*1e-9,3)}$ m.`],
+      [[nm(lam/2),"Not $hc/w$."],[nm(lam*1.5),"Not $hc/w$."],[perMol?`$${sci(h*c/(phiK*1000)*1e9,3)}$ nm`:nm(lam*0.75),perMol?"The per-mole value was used without dividing by $N_A$.":"Not $hc/w$."],[nm(c/(phi/h)*1e9*0.5),"Check the arithmetic."],[nm(lam*2),"Not $hc/w$."]]); }
   const lam=Math.round(h*c/phi*1e9*R.pick([0.55,0.65,0.75,0.85])); const E=h*c/(lam*1e-9)-phi;
-  return mc(`Light of wavelength ${lam} nm shines on a metal with work function ${given}. What is the maximum kinetic energy of an ejected electron? Choose the closest answer.`,[`$${sci(E,3)}$ J`,`Photon: $hc/\\lambda = ${sci(h*c/(lam*1e-9),4)}$ J. $E_k = h\\nu - \\Phi = ${sci(E,3)}$ J.`],
-    [[`$${sci(h*c/(lam*1e-9),3)}$ J`,"That is the whole photon energy; subtract $\\Phi$."],[`$${sci(h*c/(lam*1e-9)+phi,3)}$ J`,"Subtract the work function, don't add it."],[`$${sci(phi,3)}$ J`,"That is the work function."],[`$${sci(E*NA/1000,3)}$ kJ`,"That is the energy for a mole of electrons in kJ, not one electron in J."],[`$${sci(E*2,3)}$ J`,"Check the subtraction."]]); }},
+  return mc(`Light of wavelength ${lam} nm shines on a metal with work function ${given}. What is the maximum kinetic energy of an ejected electron? Choose the closest answer.`,[`$${sci(E,3)}$ J`,`Photon: $hc/\\lambda = ${sci(h*c/(lam*1e-9),4)}$ J. $(KE)_{e^-} = h\\nu - w = ${sci(E,3)}$ J.`],
+    [[`$${sci(h*c/(lam*1e-9),3)}$ J`,"That is the whole photon energy; subtract $w$."],[`$${sci(h*c/(lam*1e-9)+phi,3)}$ J`,"Subtract the work function, don't add it."],[`$${sci(phi,3)}$ J`,"That is the work function."],[`$${sci(E*NA/1000,3)}$ kJ`,"That is the energy for a mole of electrons in kJ, not one electron in J."],[`$${sci(E*2,3)}$ J`,"Check the subtraction."]]); }},
 
 {id:"D.fx.findn", lec:"M2C3", title:"Hydrogen emission: find the final level from the wavelength", ref:"Module 2, pp. 9-10",
- how:`<ol><li>Photon energy from the wavelength: $\\Delta E = hc/\\lambda$ (wavelength in m).</li><li>For emission from $n_i$ down to $n_f$: $\\Delta E = R_H\\left(\\frac{1}{n_f^2}-\\frac{1}{n_i^2}\\right)$.</li><li>Solve: $\\frac{1}{n_f^2} = \\frac{\\Delta E}{R_H} + \\frac{1}{n_i^2}$, then $n_f$ should come out a whole number.</li></ol><p>Visible lines end on $n_f = 2$; ultraviolet lines end on $n_f = 1$; infrared lines end on 3 or higher.</p>`,
+ how:`<ol><li>Photon energy from the wavelength: $E_{\\text{photon}} = hc/\\lambda$ (wavelength in m).</li><li>For emission from $n_i$ down to $n_f$, the atom loses that energy: $\\Delta E = -R_H\\left(\\frac{1}{n_f^2}-\\frac{1}{n_i^2}\\right) = -E_{\\text{photon}}$, so $E_{\\text{photon}} = R_H\\left(\\frac{1}{n_f^2}-\\frac{1}{n_i^2}\\right)$.</li><li>Solve: $\\frac{1}{n_f^2} = \\frac{E_{\\text{photon}}}{R_H} + \\frac{1}{n_i^2}$, then $n_f$ should come out a whole number.</li></ol><p>Visible lines end on $n_f = 2$; ultraviolet lines end on $n_f = 1$; infrared lines end on 3 or higher.</p>`,
  gen(R){ const {h,c,RH}=K(); const ni=R.int(3,7); const nf=R.int(1,ni-1); const dE=RH*(1/nf**2-1/ni**2); const lam=h*c/dE*1e9;
   const lamS=lam>=100?lam.toFixed(0):lam.toPrecision(3);
   const opts=[]; for(let k=1;k<=7;k++) if(k!==nf) opts.push([`$n = ${k}$`,k>=ni?`The electron starts at $n = ${ni}$ and emits, so it must end lower.`:`From $n = ${ni}$ to $n = ${k}$ gives $\\lambda = ${(h*c/(RH*(1/k**2-1/ni**2))*1e9).toFixed(0)}$ nm.`]);
-  return mc(`An electron in a hydrogen atom starts in the $n = ${ni}$ level and emits a photon with wavelength ${lamS} nm. In which level does it end?`,[`$n = ${nf}$`,`$\\Delta E = hc/\\lambda = ${sci(dE,4)}$ J. $\\frac{1}{n_f^2} = \\frac{${sci(dE,4)}}{2.179\\times10^{-18}} + \\frac{1}{${ni}^2} = ${(1/nf**2).toFixed(4)}$, so $n_f = ${nf}$.`],R.shuffle(opts)); }},
+  return mc(`An electron in a hydrogen atom starts in the $n = ${ni}$ level and emits a photon with wavelength ${lamS} nm. In which level does it end?`,[`$n = ${nf}$`,`$E_{\\text{photon}} = hc/\\lambda = ${sci(dE,4)}$ J (the atom's $\\Delta E$ is $-${sci(dE,4)}$ J). $\\frac{1}{n_f^2} = \\frac{${sci(dE,4)}}{2.179\\times10^{-18}} + \\frac{1}{${ni}^2} = ${(1/nf**2).toFixed(4)}$, so $n_f = ${nf}$.`],R.shuffle(opts)); }},
 
 {id:"D.fx.countelec", lec:"M3C2", title:"Count electrons with a given n, l or m_l", ref:"Module 3, pp. 3-5",
  how:`<ol><li>Write the full configuration.</li><li><b>Given $n$:</b> add every electron in subshells with that $n$ (3s, 3p and 3d all have $n = 3$).</li><li><b>Given $l$:</b> add every s ($l = 0$), p ($l = 1$) or d ($l = 2$) electron, whatever the shell.</li><li><b>Given $m_l$:</b> each subshell with $l \\ge |m_l|$ has exactly one orbital with that $m_l$. A full subshell puts 2 electrons there, a half-filled one puts 1 (Hund's rule).</li></ol>`,
@@ -105,15 +106,14 @@ C120.addDrills([
   return null; }},
 
 {id:"D.fx.bondlen", lec:"M4C4", title:"Bond length and bond strength", ref:"Module 4, pp. 15-16",
- how:`<ul><li>More bonds between the same two atoms: shorter and stronger. C≡C &lt; C=C &lt; C–C in length; the order reverses for strength.</li><li>Bigger atoms: longer, usually weaker bonds. H–F &lt; H–Cl &lt; H–Br &lt; H–I in length.</li><li>With resonance, use the bond order: nitrate's N–O (1⅓) is longer than nitrite's (1½).</li></ul>`,
+ how:`<ul><li>More bonds between the same two atoms: shorter and stronger. C≡C &lt; C=C &lt; C–C in length; the order reverses for strength.</li><li>Bigger atoms: longer, usually weaker bonds. H–F &lt; H–Cl &lt; H–Br &lt; H–I in length. One exception in the p. 16 table: F–F (159 kJ/mol) is weaker than Cl–Cl (243 kJ/mol), though still shorter.</li><li>With resonance, use the bond order: nitrate's N–O (1⅓) is longer than nitrite's (1½).</li></ul>`,
  gen(R){ const sets=[[["C≡C",1],["C=C",2],["C–C",3]],[["N≡N",1],["N=N",2],["N–N",3]],[["C≡O",1],["C=O",2],["C–O",3]],[["C≡N",1],["C=N",2],["C–N",3]],[["H–F",1],["H–Cl",2],["H–Br",3],["H–I",4]],[["F–F",1],["Cl–Cl",2],["Br–Br",3],["I–I",4]],[["C–F",1],["C–Cl",2],["C–Br",3],["C–I",4]]];
-  const s=R.pick(sets); const v=R.int(0,3); const want=["shortest","longest","strongest","weakest"][v];
+  const s=R.pick(sets); const hal=s[0][0]==="F–F"; const v=hal?R.pick([0,1,3]):R.int(0,3); const want=["shortest","longest","strongest","weakest"][v];  /* F–F (159 kJ/mol, p. 16) is weaker than Cl–Cl (243), so no "strongest" question for the halogens */
   const pick=(v===0||v===2)?s[0]:s[s.length-1];
   const why=s.length===3?"More shared pairs pull the atoms closer and hold them tighter.":"Bigger atoms sit farther apart and overlap less well.";
-  const extra=[["O=O","Not in this comparison."],["H–H","Not in this comparison."]];
-  return mc(`Which bond is the <b>${want}</b>?`,[pick[0],`Order by length: ${s.map(x=>x[0]).join(" < ")}. ${why} Strength goes the other way.`],s.filter(x=>x!==pick).map(x=>[x[0],`Not the ${want}: length order is ${s.map(y=>y[0]).join(" < ")}.`]).concat(s.length===3?[extra[R.int(0,1)]].map(e=>[e[0],"A different pair of atoms; compare like with like."]):[])); }},
+  return mc(`Which bond is the <b>${want}</b>?`,[pick[0],`Order by length: ${s.map(x=>x[0]).join(" < ")}. ${why} Strength goes the other way.`],s.filter(x=>x!==pick).map(x=>[x[0],`Not the ${want}: length order is ${s.map(y=>y[0]).join(" < ")}.`]).concat(s.length===3?[[`All three are about the same ${v<2?"length":"strength"}`,"No: each extra shared pair makes the bond clearly shorter and stronger (p. 16 table)."]]:[])); }},
 
-{id:"D.fx.ionic", lec:"M4C1", title:"Ionic or covalent compounds", ref:"Module 4, pp. 1-2",
+{id:"D.fx.ionic", lec:"M4C1", title:"Ionic or covalent compounds", ref:"Module 4, pp. 1-2; Module 1, pp. 5-6",
  how:`<p>Ionic: a metal with a nonmetal, or anything that contains an ion such as $\\ce{NH4+}$, $\\ce{NO3-}$ or $\\ce{SO4^2-}$. Covalent: nonmetals sharing electrons. Watch for $\\ce{NH4Cl}$: every element is a nonmetal, but it is made of $\\ce{NH4+}$ and $\\ce{Cl-}$ ions.</p>`,
  gen(R){ const T=a=>a.map(ce).join(", ");
   const good=pickN(R,COV,3); const bad=[]; for(let i=0;i<6;i++){ const n=R.int(1,2); bad.push(R.shuffle([...pickN(R,COV,3-n),...pickN(R,ION,n)])); }
